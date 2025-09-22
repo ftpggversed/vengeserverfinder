@@ -1,0 +1,31 @@
+// hydrate character from locker loadout
+      try {
+        const loadout = JSON.parse(localStorage.getItem('loadout') || '{}');
+        const heroImg = document.getElementById('hero-character');
+        if (loadout?.character) {
+          heroImg.alt = loadout.character;
+          // Simple mapping to placeholder renders
+          const mapSrc = {
+            'Kulu': 'https://placehold.co/400x500/transparent/ffffff?text=Kulu',
+            'Shin': 'https://placehold.co/400x500/transparent/ffffff?text=Shin',
+            'Lillium': 'https://placehold.co/400x500/transparent/ffffff?text=Lillium',
+            'Echo': 'https://placehold.co/400x500/transparent/ffffff?text=Echo'
+          };
+          heroImg.src = mapSrc[loadout.character] || heroImg.src;
+          // Also update small loadout chip
+          const nameEl = document.getElementById('loadout-name');
+          const iconEl = document.getElementById('loadout-icon');
+          if (nameEl) nameEl.textContent = loadout.character.toUpperCase();
+          if (iconEl) {
+            const iconMap = {
+              'Kulu': 'https://placehold.co/40x40/101b2a/ffffff?text=K',
+              'Shin': 'https://placehold.co/40x40/101b2a/ffffff?text=S',
+              'Lillium': 'https://placehold.co/40x40/101b2a/ffffff?text=L',
+              'Echo': 'https://placehold.co/40x40/101b2a/ffffff?text=E'
+            };
+            iconEl.src = iconMap[loadout.character] || iconEl.src;
+          }
+        }
+      } catch (e) {}
+
+      //basically places whatever character is chosen from the players locker to the hero (main part of the main page) and the loadout thing above the server list

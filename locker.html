@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venge.io Locker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #071426 0%, #0c1e36 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .text-neon-green { color: #7aff24; }
+    .bg-neon-green { background-color: #7aff24; }
+    .bg-neon-blue { background-color: #2693ff; }
+  </style>
+</head>
+<body class="flex flex-col h-screen">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo">VENGE<span>.io</span></div>
+      <nav class="nav-links">
+        <a href="index.html">Play</a>
+        <a href="locker.html" class="active">Locker</a>
+        <a href="#">Battle Pass</a>
+        <a href="#">Career</a>
+        <a href="#">Store</a>
+      </nav>
+    </div>
+
+    <div class="navbar-right">
+      <!-- Wallet -->
+      <div class="wallet">
+        <div class="token">
+          <span class="token-label">VG</span>
+          <span class="token-amount">24,000</span>
+        </div>
+        <div class="token">
+          <span class="token-label">VP</span>
+          <span class="token-amount">1,250</span>
+          <button class="token-action" title="Buy VP">+</button>
+        </div>
+      </div>
+
+      <!-- Profile dropdown -->
+      <div class="profile-wrap">
+        <button id="profile-toggle" class="profile-btn" aria-expanded="false" aria-haspopup="true">
+          <img src="https://placehold.co/28x28/3d4d5e/ffffff?text=P" alt="Profile">
+          <span class="username">Player123</span>
+          <svg viewBox="0 0 24 24" class="chevron" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div id="profile-menu" class="menu hidden" role="menu" aria-labelledby="profile-toggle">
+          <button class="menu-item" id="menu-settings" role="menuitem">Settings</button>
+          <button class="menu-item" id="menu-account" role="menuitem">Account</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" id="menu-switch" role="menuitem">Switch</button>
+          <button class="menu-item danger" id="menu-logout" role="menuitem">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Locker Content -->
+  <main class="flex-1 flex items-start justify-between px-8 pt-2 gap-6">
+
+    <!-- Categories -->
+    <aside class="w-48 bg-[#0f1c30] rounded-lg p-3 shadow-lg border border-[#1f2c3d] flex flex-col h-[calc(100vh-140px)]">
+      <span class="text-xs text-gray-400 uppercase mb-2">Categories</span>
+      <button class="locker-tab active" data-tab="characters">Characters</button>
+      <button class="locker-tab" data-tab="weapons">Weapons</button>
+      <button class="locker-tab" data-tab="wraps">Wraps</button>
+      <button class="locker-tab" data-tab="charms">Charms</button>
+    </aside>
+
+    <!-- Items Grid -->
+    <section class="flex-1 bg-[#0f1c30] rounded-lg p-4 shadow-lg border border-[#1f2c3d] h-[calc(100vh-140px)] overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs text-gray-400 uppercase">Selection</span>
+        <input id="locker-search" type="text" placeholder="Search" class="bg-[#172534] border border-gray-600 rounded px-3 py-1 text-sm focus:outline-none focus:border-gray-400" />
+      </div>
+      <div id="locker-grid" class="grid grid-cols-3 gap-3 overflow-y-auto min-h-0">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+    <!-- Preview -->
+    <aside class="w-[28rem] bg-[#0f1c30] rounded-lg p-4 shadow-lg border border-[#1f2c3d] h-[calc(100vh-140px)] flex flex-col">
+      <span class="text-xs text-gray-400 uppercase mb-2">Preview</span>
+      <div class="flex-1 flex items-center justify-center">
+        <img id="preview-image" src="https://placehold.co/360x420/transparent/ffffff?text=Preview" alt="Preview" class="max-h-full object-contain pointer-events-none select-none">
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-2 text-xs text-gray-300">
+        <div class="p-2 bg-[#101b2a] rounded border border-[#1f2c3d]">Character: <span id="preview-skin">—</span></div>
+        <div class="p-2 bg-[#101b2a] rounded border border-[#1f2c3d]">Weapon: <span id="preview-weapon">—</span></div>
+        <div class="p-2 bg-[#101b2a] rounded border border-[#1f2c3d]">Wrap: <span id="preview-wrap">—</span></div>
+        <div class="p-2 bg-[#101b2a] rounded border border-[#1f2c3d]">Charm: <span id="preview-charm">—</span></div>
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button id="apply-btn" class="flex-1 py-2 bg-neon-green rounded-md font-bold text-black uppercase text-sm hover:brightness-110 transition">Apply</button>
+        <button id="randomize-btn" class="px-3 py-2 bg-[#172534] border border-gray-600 rounded-md text-white text-sm hover:bg-[#1f3045] transition">Randomize</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="flex items-center justify-between px-8 py-2 text-xs text-gray-400 flex-shrink-0">
+    <div><span class="text-neon-green font-bold">●</span> Locker</div>
+    <div class="flex space-x-4">
+      <span>Version - 1.5.1</span>
+      <a href="#" class="hover:underline">Privacy</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dummy data
+      const data = {
+        characters: [
+          { name: 'Kulu', img: 'media/kulusil.png' },
+          { name: 'Shin', img: 'media/shinsil.png' },
+          { name: 'Lillium', img: 'media/lilliumsil.png' },
+          { name: 'Echo', img: 'media/echosil.png' },
+        ],
+        weapons: [
+          { name: 'Rifle', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Rifle' },
+          { name: 'Shotgun', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Shotgun' },
+          { name: 'Sniper', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Sniper' },
+          { name: 'Pistol', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Pistol' },
+        ],
+        wraps: [
+          { name: 'Neon Grid', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Neon+Grid' },
+          { name: 'Carbon Fibre', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Carbon+Fibre' },
+          { name: 'Camo Arctic', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Camo+Arctic' },
+          { name: 'Crimson Fade', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Crimson+Fade' },
+        ],
+        charms: [
+          { name: 'Star', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Charm+Star' },
+          { name: 'Skull', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Charm+Skull' },
+          { name: 'Wing', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Charm+Wing' },
+          { name: 'Bolt', img: 'https://placehold.co/320x180/101b2a/ffffff?text=Charm+Bolt' },
+        ]
+      };
+
+      const tabs = document.querySelectorAll('.locker-tab');
+      const grid = document.getElementById('locker-grid');
+      const searchInput = document.getElementById('locker-search');
+
+      const preview = {
+        img: document.getElementById('preview-image'),
+        skin: document.getElementById('preview-skin'),
+        weapon: document.getElementById('preview-weapon'),
+        wrap: document.getElementById('preview-wrap'),
+        charm: document.getElementById('preview-charm')
+      };
+
+      let currentTab = 'characters';
+      const selected = { character: null, weapon: null, wrap: null, charm: null };
+
+      const renderGrid = () => {
+        const q = (searchInput.value || '').toLowerCase();
+        const items = data[currentTab].filter(i => i.name.toLowerCase().includes(q));
+        grid.innerHTML = '';
+        items.forEach(item => {
+          const card = document.createElement('button');
+          card.className = 'locker-card text-left';
+          card.setAttribute('data-name', item.name);
+          // selection state
+          const isSelected =
+            (currentTab === 'characters' && selected.character === item.name) ||
+            (currentTab === 'weapons' && selected.weapon === item.name) ||
+            (currentTab === 'wraps' && selected.wrap === item.name) ||
+            (currentTab === 'charms' && selected.charm === item.name);
+          if (isSelected) card.classList.add('selected');
+          card.innerHTML = `
+            <div class="thumb"><img src="${item.img}" alt="${item.name}" /></div>
+            <div class="title flex items-center justify-between">
+              <span>${item.name}</span>
+              ${isSelected ? '<span class="badge">Equipped</span>' : ''}
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            if (currentTab === 'characters') { selected.character = item.name; preview.skin.textContent = item.name; preview.img.src = item.img; }
+            if (currentTab === 'weapons') { selected.weapon = item.name; preview.weapon.textContent = item.name; preview.img.src = item.img; }
+            if (currentTab === 'wraps') { selected.wrap = item.name; preview.wrap.textContent = item.name; }
+            if (currentTab === 'charms') { selected.charm = item.name; preview.charm.textContent = item.name; }
+            renderGrid();
+          });
+          grid.appendChild(card);
+        });
+      };
+
+      tabs.forEach(btn => btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.getAttribute('data-tab');
+        renderGrid();
+      }));
+
+      searchInput.addEventListener('input', renderGrid);
+
+      document.getElementById('apply-btn').addEventListener('click', () => {
+        // Persist to localStorage so Play page can read it
+        localStorage.setItem('loadout', JSON.stringify(selected));
+        console.log('Applied loadout:', selected);
+      });
+
+      document.getElementById('randomize-btn').addEventListener('click', () => {
+        const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+        const s = pick(data.characters), w = pick(data.weapons), r = pick(data.wraps), c = pick(data.charms);
+        selected.character = s.name; selected.weapon = w.name; selected.wrap = r.name; selected.charm = c.name;
+        preview.skin.textContent = s.name; preview.weapon.textContent = w.name; preview.wrap.textContent = r.name; preview.charm.textContent = c.name;
+        preview.img.src = s.img;
+      });
+
+      // Initial load
+      renderGrid();
+
+      // Profile dropdown logic
+      const toggle = document.getElementById('profile-toggle');
+      const menu = document.getElementById('profile-menu');
+      const closeMenu = () => { menu.classList.add('hidden'); toggle.setAttribute('aria-expanded', 'false'); };
+      const openMenu = () => { menu.classList.remove('hidden'); toggle.setAttribute('aria-expanded', 'true'); };
+      toggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        isOpen ? closeMenu() : openMenu();
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && e.target !== toggle) closeMenu();
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    });
+  </script>
+
+  <style>
+    /* Navbar base */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background-color: #0a1523; border-bottom: 1px solid #1f2c3d; font-family: "Segoe UI", sans-serif; }
+
+    /* Left side */
+    .navbar-left { display: flex; align-items: center; gap: 40px; }
+    .logo { font-size: 22px; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+    .logo span { color: #888; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; color: #bbb; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+    /* Right side */
+    .navbar-right { display: flex; align-items: center; gap: 16px; }
+
+    /* Wallet */
+    .wallet { display: flex; align-items: center; background: #1e2a39; border: 1px solid #2c3a4d; border-radius: 6px; overflow: hidden; }
+    .wallet .token { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-right: 1px solid #2c3a4d; }
+    .wallet .token:last-child { border-right: none; }
+    .wallet .token-label { font-size: 0.7rem; color: #7aff24; letter-spacing: .2px; }
+    .wallet .token-amount { font-weight: 800; font-size: 0.9rem; }
+    .wallet .token-action { margin-left: 2px; background: #7aff24; color: #000; border: none; width: 18px; height: 18px; line-height: 18px; border-radius: 4px; font-weight: 800; cursor: pointer; }
+
+    /* Profile dropdown */
+    .profile-wrap { position: relative; }
+    .profile-btn { display: flex; align-items: center; gap: 8px; background: #1e2a39; border: 1px solid #2c3a4d; border-radius: 6px; padding: 6px 10px; cursor: pointer; color: #e6edf5; }
+    .profile-btn img { width: 28px; height: 28px; border-radius: 50%; }
+    .profile-btn .username { font-size: .85rem; font-weight: 700; }
+    .profile-btn .chevron { width: 16px; height: 16px; color: #9fb3c8; }
+    .menu { position: absolute; right: 0; top: calc(100% + 8px); width: 180px; background: #0a1523; border: 1px solid #1f2c3d; border-radius: 6px; box-shadow: 0 8px 18px rgba(0,0,0,.35); padding: 6px; z-index: 50; }
+    .menu.hidden { display: none; }
+    .menu-item { width: 100%; text-align: left; padding: 8px 10px; border-radius: 4px; background: transparent; color: #d6dee8; border: none; cursor: pointer; font-size: 0.9rem; }
+    .menu-item:hover { background: #132238; }
+    .menu-item.danger { color: #ff6b6b; }
+    .menu-sep { height: 1px; background: #1f2c3d; margin: 6px 0; }
+
+    /* Locker specific */
+    .locker-tab { text-align: left; padding: 10px 12px; border-radius: 6px; border: 1px solid transparent; color: #d6dee8; font-weight: 700; margin-bottom: 6px; background: transparent; }
+    .locker-tab:hover { background: #132238; border-color: #1f2c3d; }
+    .locker-tab.active { background: #172534; border-color: #2c3a4d; }
+
+    .locker-card { background: #101b2a; border: 1px solid #1f2c3d; border-radius: 8px; overflow: hidden; cursor: pointer; transition: background .15s ease, transform .08s ease, border-color .15s ease; }
+    .locker-card:hover { background: #1a2c40; }
+    .locker-card.selected { border-color: #7aff24; box-shadow: 0 0 0 1px rgba(122,255,36,0.25) inset; }
+    .locker-card:active { transform: translateY(1px); }
+    .locker-card .thumb { background: #0c1725; height: 110px; display: flex; align-items: center; justify-content: center; }
+    .locker-card .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .locker-card .title { padding: 8px; font-size: .85rem; font-weight: 700; }
+    .badge { font-size: 10px; font-weight: 800; color: #0a1523; background: #7aff24; border-radius: 999px; padding: 2px 6px; }
+  </style>
+</body>
+</html>
