@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Access Protocol</title>
+    <!-- Use Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: #0d0d0d;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            width: 100%;
+            padding: 2rem;
+            margin: auto;
+        }
+
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            position: relative;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px #7aff24);
+        }
+
+        .profile-image-wrapper {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px; /* Sharp corners for game UI feel */
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+            background-color: #1f2937;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-card:hover .profile-image-wrapper {
+            border-color: #7aff24;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 640px) {
+            .profile-image-wrapper {
+                width: 90px;
+                height: 90px;
+            }
+        }
+        
+        .profile-name {
+            margin-top: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #d1d5db;
+        }
+
+        .profile-card:hover .profile-name {
+            color: #fff;
+        }
+        
+        .plus-icon {
+            width: 50px;
+            height: 50px;
+            color: #9ca3af;
+        }
+
+        .message-box {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1a1a1a;
+            border: 2px solid #7aff24;
+            color: #7aff24;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(122, 255, 36, 0.5);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .message-box.show {
+            opacity: 1;
+        }
+
+        .main-button {
+            background-color: #1a1a1a;
+            border: 2px solid #2ecc71;
+            color: #2ecc71;
+            transition: all 0.2s ease-in-out;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .main-button:hover {
+            background-color: #2ecc71;
+            color: #0d0d0d;
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-[#0d0d0d]">
+    <div class="flex flex-col items-center justify-center min-h-screen p-4">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-8 text-center text-[#7aff24] drop-shadow-md">ACCESS GRANTED</h1>
+        <div class="profile-container">
+            <!-- Profile 1 -->
+            <div class="profile-card group" onclick="selectProfile('Ash Ketchum')">
+                <div class="profile-image-wrapper">
+                    <img src="https://placehold.co/200x200/5eead4/white?text=A" alt="Profile of Ash Ketchum, a boy with a red and white hat" class="profile-image">
+                </div>
+                <span class="profile-name">Ash Ketchum</span>
+            </div>
+            <!-- Profile 2 -->
+            <div class="profile-card group" onclick="selectProfile('Eren Yeager')">
+                <div class="profile-image-wrapper">
+                    <img src="https://placehold.co/200x200/fecdd3/white?text=E" alt="Profile of Eren Yeager, a character with a determined expression" class="profile-image">
+                </div>
+                <span class="profile-name">Eren Yeager</span>
+            </div>
+            <!-- Profile 3 -->
+            <div class="profile-card group" onclick="selectProfile('Sailor Moon')">
+                <div class="profile-image-wrapper">
+                    <img src="https://placehold.co/200x200/f87171/white?text=S" alt="Profile of Sailor Moon, a magical girl with blonde pigtails" class="profile-image">
+                </div>
+                <span class="profile-name">Sailor Moon</span>
+            </div>
+            <!-- Profile 4 -->
+            <div class="profile-card group" onclick="selectProfile('Monkey D. Luffy')">
+                <div class="profile-image-wrapper">
+                    <img src="https://placehold.co/200x200/94a3b8/white?text=L" alt="Profile of Monkey D. Luffy, a pirate captain with a straw hat" class="profile-image">
+                </div>
+                <span class="profile-name">Monkey D. Luffy</span>
+            </div>
+            <!-- Add Profile Card -->
+            <div class="profile-card group" onclick="showMessage('Add Profile feature is not yet available.')">
+                <div class="profile-image-wrapper">
+                    <!-- Plus icon SVG -->
+                    <svg class="plus-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                </div>
+                <span class="profile-name mt-4">Add Profile</span>
+            </div>
+        </div>
+        
+        <button onclick="showMessage('Manage Profiles feature is not yet available.')" class="mt-8 px-8 py-3 rounded-md font-semibold main-button">MANAGE PROFILES</button>
+
+        <!-- Message box for feedback -->
+        <div id="messageBox" class="message-box"></div>
+    </div>
+
+    <script>
+        let messageTimeout;
+
+        function showMessage(message) {
+            clearTimeout(messageTimeout);
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.classList.add('show');
+            messageTimeout = setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, 3000); // Hide the message after 3 seconds
+        }
+
+        function selectProfile(profileName) {
+    showMessage(`Welcome, ${profileName}!`);
+    window.location.href = "index.html"; // 👈 update with your actual main page file or route
+}
+    </script>
+</body>
+</html>

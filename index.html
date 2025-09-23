@@ -121,6 +121,24 @@
         </button>
       </div>
     </div>
+
+<!-- Popup Modal -->
+<div id="joinPopup" class="popup-overlay" aria-haspopup="true">
+  <div class="popup-box">
+    <h2>Join Friend's Game</h2>
+    <form  autocomplete="off">
+    <label for="serverNameInput"><strong>Server Name:</strong></label>
+    <input class="servername" type="text" id="serverNameInput" placeholder="Enter server name">
+
+    <label for="serverPasswordInput"><strong>Password (optional):</strong></label>
+    <input type="text" id="serverPasswordInput" placeholder="Enter password">
+  </form>
+    <div class="popup-actions">
+      <button id="confirmJoin">Join</button>
+      <button id="closePopup">Cancel</button>
+    </div>
+  </div>
+</div>
   </main>
 
   <!-- ✅ Status Footer -->
@@ -134,6 +152,10 @@
 
   <!-- ✅ JS -->
   <script>
+     document.getElementById("menu-switch").addEventListener("click", function () {
+    window.location.href = "profileselection.html"; 
+  });
+
     document.addEventListener('DOMContentLoaded', () => {
       const serverList = document.getElementById('server-list');
 
@@ -183,6 +205,51 @@
       });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
     });
+    const joinBtn = document.getElementById("play-with-friends");
+  const popup = document.getElementById("joinPopup");
+  const closeBtn = document.getElementById("closePopup");
+
+  // Open popup
+  joinBtn.addEventListener("click", () => {
+    popup.style.display = "flex";
+  });
+
+  // Close popup
+  closeBtn.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+
+  // Optional: close if clicked outside box
+  window.addEventListener("click", (e) => {
+    if (e.target === popup) {
+      popup.style.display = "none";
+    }
+  });
+
+  // 🔑 Update values dynamically if needed
+  function setServerInfo(name, password) {
+    document.getElementById("serverName").textContent = name;
+    document.getElementById("serverPassword").textContent = password;
+  }
+
+ const passwordInput = document.getElementById('serverPasswordInput');
+let realPassword = '';
+
+passwordInput.addEventListener('keydown', function(e) {
+    // Handle Backspace to allow editing
+    if (e.key === 'Backspace') {
+        realPassword = realPassword.slice(0, -1);
+        passwordInput.value = '*'.repeat(realPassword.length);
+    }
+});
+
+passwordInput.addEventListener('input', function(e) {
+    const inputChar = e.data;
+    if (inputChar) {
+        realPassword += inputChar;
+        passwordInput.value = '*'.repeat(realPassword.length);
+    }
+});
   </script>
 
 
@@ -323,6 +390,112 @@
 .menu-item:hover { background: #132238; }
 .menu-item.danger { color: #ff6b6b; }
 .menu-sep { height: 1px; background: #1f2c3d; margin: 6px 0; }
+/* Popup overlay */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Popup box */
+.popup-box {
+  background: #1a2537;
+  border: 1px solid #2c3a4d;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  padding: 24px 28px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  animation: popupIn 0.2s ease;
+}
+
+@keyframes popupIn {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.popup-box h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #e6edf5; /* soft off-white */
+}
+
+/* Labels */
+.popup-box label {
+  display: block;
+  text-align: left;
+  margin: 8px 0 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #9fb3c8;
+  letter-spacing: 0.5px;
+}
+
+/* Inputs */
+.popup-box input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 6px 0 14px;
+  border: 1px solid #2b3e55;
+  border-radius: 6px;
+  background: #101a29;
+  color: #e6edf5;
+  font-size: 0.95rem;
+  transition: border 0.2s, background 0.2s;
+}
+
+.popup-box input:focus {
+  border-color: #4a90e2;
+  background: #152235;
+  outline: none;
+}
+
+/* Buttons row */
+.popup-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.popup-actions button {
+  min-width: 100px;
+  padding: 9px 0;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+/* Confirm */
+#confirmJoin {
+  background: #4a90e2;
+  color: #fff;
+}
+#confirmJoin:hover {
+  background: #357ABD;
+  transform: translateY(-1px);
+}
+
+/* Cancel */
+#closePopup {
+  background: #2c3a4d;
+  color: #d6dee8;
+}
+#closePopup:hover {
+  background: #3a4d63;
+  transform: translateY(-1px);
+}
+
 </style>
 
 
