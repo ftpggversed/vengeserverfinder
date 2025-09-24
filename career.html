@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venge.io Career</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --bg:#071426; --bg2:#0c1e36; --pane:#0b1a2b; --pane-2:#0e2036; --border:#1e2f48; --muted:#8aa3be; --ink:#e7ecf2;
+      --brand:#7aff24; --blue:#2693ff; --danger:#ff6b6b;
+    }
+    body{font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; background: linear-gradient(135deg,var(--bg) 0%,var(--bg2) 100%); color:#fff}
+
+    /* Navbar */
+    .navbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#0a1523;border-bottom:1px solid var(--border)}
+    .navbar-left{display:flex;align-items:center;gap:40px}
+    .logo{font-size:22px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:1px}
+    .logo span{color:#9fb3c8}
+    .nav-links{display:flex;gap:24px}
+    .nav-links a{font-weight:600;font-size:14px;text-transform:uppercase;color:#bfc9d4;text-decoration:none}
+    .nav-links a:hover,.nav-links a.active{color:#fff}
+
+    .wallet{display:flex;align-items:center;background:#1e2a39;border:1px solid #2c3a4d;border-radius:6px;overflow:hidden}
+    .wallet .token{display:flex;align-items:center;gap:6px;padding:6px 10px;border-right:1px solid #2c3a4d}
+    .wallet .token:last-child{border-right:none}
+    .wallet .token-label{font-size:.7rem;color:var(--brand)}
+    .wallet .token-amount{font-weight:800;font-size:.9rem}
+    .wallet .token-action{margin-left:2px;background:var(--brand);color:#000;border:none;width:18px;height:18px;line-height:18px;border-radius:4px;font-weight:800;cursor:pointer}
+
+    .profile-wrap{position:relative}
+    .profile-btn{display:flex;align-items:center;gap:8px;background:#1e2a39;border:1px solid #2c3a4d;border-radius:6px;padding:6px 10px;color:#e6edf5}
+    .profile-btn img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+    .profile-btn .chevron{width:16px;height:16px;color:#9fb3c8}
+    .menu{position:absolute;right:0;top:calc(100% + 8px);width:180px;background:#0a1523;border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.35);padding:6px;z-index:50}
+    .menu.hidden{display:none}
+
+    /* Cards */
+    .pane{background:var(--pane);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.35) inset}
+    .title-xs{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+    .stat-card{background:#101f34;border:1px solid var(--border);border-radius:10px;padding:12px}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:#132238;border:1px solid var(--border);border-radius:999px;padding:6px 10px;font-size:.78rem}
+    .connected{display:flex;flex-direction:column;gap:10px}
+    .connected-item{display:flex;align-items:center;justify-content:space-between;background:#101f34;border:1px solid var(--border);border-radius:10px;padding:10px}
+    .pill{padding:2px 8px;border-radius:999px;font-weight:700}
+    .pill.win{background:rgba(122,255,36,.15);color:#9efb6b;border:1px solid rgba(122,255,36,.35)}
+    .pill.loss{background:rgba(255,107,107,.15);color:#ff9b9b;border:1px solid rgba(255,107,107,.35)}
+  </style>
+</head>
+<body class="flex flex-col h-screen">
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo">VENGE<span>.io</span></div>
+      <nav class="nav-links">
+        <a href="index.html">Play</a>
+        <a href="locker.html">Locker</a>
+        <a href="#">Battle Pass</a>
+        <a href="career.html" class="active">Career</a>
+        <a href="#">Store</a>
+      </nav>
+    </div>
+    <div class="navbar-right">
+      <div class="wallet">
+        <div class="token"><span class="token-label">VG</span><span class="token-amount">24,000</span></div>
+        <div class="token"><span class="token-label">VP</span><span class="token-amount">1,250</span><button class="token-action">+</button></div>
+      </div>
+      <div class="profile-wrap">
+        <button id="profile-toggle" class="profile-btn" aria-expanded="false" aria-haspopup="true">
+          <img src="media/lilliumpfp.png" alt="Profile"><span class="username">Player123</span>
+          <svg viewBox="0 0 24 24" class="chevron" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div id="profile-menu" class="menu hidden">
+          <button class="menu-item">Settings</button>
+          <button class="menu-item">Account</button>
+          <div class="menu-sep" style="height:1px;background:#1f2c3d;margin:6px 0"></div>
+          <button class="menu-item">Switch</button>
+          <button class="menu-item" style="color:#ff6b6b">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="flex-1 overflow-y-auto min-h-0 px-6 py-4 space-y-4">
+    <!-- Profile card (long) -->
+    <section class="pane p-4 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4">
+      <!-- Left: Identity, level, badges -->
+      <div class="flex items-start gap-4">
+        <img src="media/lilliumpfp.png" alt="Avatar" class="w-20 h-20 rounded-lg object-cover border border-[color:var(--border)]" />
+        <div class="flex-1">
+          <div class="flex items-center flex-wrap gap-2">
+            <h1 id="displayName" class="text-2xl font-extrabold">Player One</h1>
+            <span id="userName" class="text-sm text-[color:var(--muted)]">@player123</span>
+          </div>
+          <div class="mt-2">
+            <div class="title-xs mb-1">Level <span id="levelNum">34</span></div>
+            <div class="w-full h-2 bg-[#132238] rounded">
+              <div id="levelProgress" class="h-2 bg-[color:var(--brand)] rounded" style="width: 62%"></div>
+            </div>
+            <div class="text-xs text-[color:var(--muted)] mt-1"><span id="xpCurrent">6200</span>/<span id="xpNext">10000</span> XP</div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="badge">🎖️ 1 Year Badge</span>
+            <span class="badge">🔥 Founder</span>
+            <span class="badge">🏆 Season 3 Top 100</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Connected accounts -->
+      <aside class="connected">
+        <div class="title-xs">Connected Accounts</div>
+        <div class="connected-item">
+          <div class="flex items-center gap-2">
+            <span>🟣</span>
+            <div>
+              <div class="font-bold">Discord</div>
+              <div class="text-sm text-[color:var(--muted)]" id="discordHandle">linked: @venge_player</div>
+            </div>
+          </div>
+          <button class="px-3 py-2 text-sm bg-[#172534] border border-gray-600 rounded">Manage</button>
+        </div>
+        <div class="connected-item">
+          <div class="flex items-center gap-2">
+            <span>🌐</span>
+            <div>
+              <div class="font-bold">Social Hub</div>
+              <a id="socialLink" href="#" class="text-sm text-[color:var(--blue)] underline">View Profile</a>
+            </div>
+          </div>
+          <a id="editHub" href="#" class="px-3 py-2 text-sm bg-[color:var(--brand)] text-black font-bold rounded">Open</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Stats -->
+    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="stat-card"><div class="title-xs">Kills</div><div id="statKills" class="text-2xl font-extrabold">1,245</div></div>
+      <div class="stat-card"><div class="title-xs">Deaths</div><div id="statDeaths" class="text-2xl font-extrabold">980</div></div>
+      <div class="stat-card"><div class="title-xs">K/D</div><div id="statKD" class="text-2xl font-extrabold">1.27</div></div>
+      <div class="stat-card"><div class="title-xs">Matches</div><div id="statMatches" class="text-2xl font-extrabold">432</div></div>
+      <div class="stat-card"><div class="title-xs">Wins</div><div id="statWins" class="text-2xl font-extrabold">221</div></div>
+      <div class="stat-card"><div class="title-xs">Accuracy</div><div id="statAcc" class="text-2xl font-extrabold">31%</div></div>
+    </section>
+
+    <!-- Replays + Recent Matches -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Replays -->
+      <div class="pane p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <div class="title-xs">Replays</div>
+            <div class="text-xl font-extrabold">Watch & Share</div>
+          </div>
+          <button class="px-3 py-2 bg-[#172534] border border-gray-600 rounded">Open Folder</button>
+        </div>
+        <div id="replayList" class="space-y-2">
+          <!-- JS injected -->
+        </div>
+      </div>
+
+      <!-- Recent Matches -->
+      <div class="pane p-4">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <div class="title-xs">Recent Matches</div>
+            <div class="text-xl font-extrabold">Last 10</div>
+          </div>
+          <button class="px-3 py-2 bg-[#172534] border border-gray-600 rounded">View All</button>
+        </div>
+        <div id="matchList" class="space-y-2">
+          <!-- JS injected -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="flex items-center justify-between px-6 py-2 text-xs text-[color:var(--muted)]">
+    <div><span class="text-[color:var(--brand)] font-bold">●</span> Career</div>
+    <div class="flex gap-4"><span>Version - 1.5.1</span><a href="#" class="hover:underline">Privacy</a></div>
+  </footer>
+
+  <script>
+    // Profile dropdown logic
+    const toggle = document.getElementById('profile-toggle');
+    const menu = document.getElementById('profile-menu');
+    const closeMenu = () => { menu.classList.add('hidden'); toggle.setAttribute('aria-expanded', 'false'); };
+    const openMenu = () => { menu.classList.remove('hidden'); toggle.setAttribute('aria-expanded', 'true'); };
+    toggle?.addEventListener('click', (e) => { e.stopPropagation(); const isOpen = toggle.getAttribute('aria-expanded') === 'true'; isOpen ? closeMenu() : openMenu(); });
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target) && e.target !== toggle) closeMenu(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+    // Demo data
+    const profile = {
+      displayName: 'Player One', userName: 'player123', level: 34, xp: 6200, next: 10000,
+      discord: '@venge_player', social: 'https://example.com/social/player123'
+    };
+    const replays = [
+      { id: 1, title: 'Sierra - Control', date: '2025-09-12', duration: '12:34' },
+      { id: 2, title: 'Mistle - Elimination', date: '2025-09-11', duration: '09:41' },
+      { id: 3, title: 'Tundra - Payload', date: '2025-09-10', duration: '15:02' },
+    ];
+    const matches = [
+      { map: 'Sierra', mode: 'Control', kd: '18/9', score: 2400, result: 'Win' },
+      { map: 'Mistle', mode: 'Elim', kd: '7/10', score: 980, result: 'Loss' },
+      { map: 'Tundra', mode: 'Payload', kd: '13/8', score: 1650, result: 'Win' },
+      { map: 'Scraper', mode: 'TDM', kd: '22/15', score: 2100, result: 'Win' },
+    ];
+
+    // Populate profile
+    document.getElementById('displayName').textContent = profile.displayName;
+    document.getElementById('userName').textContent = '@' + profile.userName;
+    document.getElementById('levelNum').textContent = profile.level;
+    document.getElementById('xpCurrent').textContent = profile.xp;
+    document.getElementById('xpNext').textContent = profile.next;
+    document.getElementById('levelProgress').style.width = Math.min(100, Math.round(100*profile.xp/profile.next)) + '%';
+    document.getElementById('discordHandle').textContent = 'linked: ' + profile.discord;
+    document.getElementById('socialLink').href = profile.social;
+    document.getElementById('editHub').href = profile.social;
+
+    // Populate replays
+    const replayList = document.getElementById('replayList');
+    replays.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between p-3 rounded bg-[#101b2a] border border-[color:var(--border)]';
+      row.innerHTML = `
+        <div>
+          <div class="font-bold">${r.title}</div>
+          <div class="text-sm text-[color:var(--muted)]">${r.date} • ${r.duration}</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="px-3 py-2 text-sm bg-[color:var(--brand)] text-black font-bold rounded" data-id="${r.id}">Watch</button>
+          <button class="px-3 py-2 text-sm bg-[#172534] border border-gray-600 rounded">Share</button>
+        </div>`;
+      replayList.appendChild(row);
+    });
+    replayList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-id]');
+      if (btn) alert('Replay ' + btn.getAttribute('data-id') + ' – player viewer coming soon');
+    });
+
+    // Populate recent matches
+    const matchList = document.getElementById('matchList');
+    matches.forEach(m => {
+      const row = document.createElement('div');
+      const win = /win/i.test(m.result);
+      row.className = 'grid grid-cols-[1fr_auto_auto] gap-3 items-center p-3 rounded bg-[#101b2a] border border-[color:var(--border)]';
+      row.innerHTML = `
+        <div>
+          <div class="font-bold">${m.map} • ${m.mode}</div>
+          <div class="text-sm text-[color:var(--muted)]">K/D: ${m.kd}</div>
+        </div>
+        <div class="text-right font-bold">${m.score}</div>
+        <div class="text-right"><span class="pill ${win ? 'win' : 'loss'}">${m.result}</span></div>`;
+      matchList.appendChild(row);
+    });
+
+    // Example: compute KD/Winrate from stats if you want dynamic values later
+    const kills = 1245, deaths = 980, wins = 221, matchesCount = 432;
+    const kd = (deaths ? (kills/deaths) : kills).toFixed(2);
+    const acc = 0.31; // 31%
+    document.getElementById('statKills').textContent = kills.toLocaleString();
+    document.getElementById('statDeaths').textContent = deaths.toLocaleString();
+    document.getElementById('statKD').textContent = kd;
+    document.getElementById('statMatches').textContent = matchesCount.toLocaleString();
+    document.getElementById('statWins').textContent = wins.toLocaleString();
+    document.getElementById('statAcc').textContent = Math.round(acc*100) + '%';
+  </script>
+</body>
+</html>
